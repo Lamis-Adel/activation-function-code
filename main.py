@@ -1,33 +1,24 @@
 import numpy as np
 
-# -------- Inputs --------
-X = np.array([[0.05],
-              [0.10]])   # shape (2,1)
+# Inputs
+x1 = 0.05
+x2 = 0.10
 
-# -------- Random Weights --------
-# Hidden layer weights (2 neurons × 2 inputs)
-W1 = np.random.uniform(-0.5, 0.5, (2, 2))
+# Random weights in range [-0.5, 0.5]
+weights = np.random.uniform(-0.5, 0.5, 8)
 
-# Output layer weights (2 neurons × 2 hidden)
-W2 = np.random.uniform(-0.5, 0.5, (2, 2))
+# Bias values
+b1 = 0.5
+b2 = 0.7
 
-# -------- Bias --------
-b1 = np.array([[0.5],
-               [0.5]])   # for hidden layer
+# Hidden layer using tanh activation
+h1 = np.tanh(x1*weights[0] + x2*weights[1] + b1)
+h2 = np.tanh(x1*weights[2] + x2*weights[3] + b1)
 
-b2 = np.array([[0.7],
-               [0.7]])   # for output layer
+# Output layer using tanh activation
+o1 = np.tanh(h1*weights[4] + h2*weights[5] + b2)
+o2 = np.tanh(h1*weights[6] + h2*weights[7] + b2)
 
-# -------- Forward Pass --------
-
-# Hidden layer
-Z1 = np.dot(W1, X) + b1
-H = np.tanh(Z1)
-
-# Output layer
-Z2 = np.dot(W2, H) + b2
-O = np.tanh(Z2)
-
-# -------- Print Output --------
-print("Hidden Layer Output:\n", H)
-print("Final Output:\n", O)
+# Print outputs
+print("Output 1:", o1)
+print("Output 2:", o2)
